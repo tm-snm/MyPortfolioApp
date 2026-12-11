@@ -1,8 +1,8 @@
-# Recall Card - Codex Project Instructions
+# Recall Card - 共通のプロジェクト作業ルール
 
-このファイルは、Recall Card の実装を Codex に依頼するときの常設ルールです。
+このファイルは、Codex と Claude Code が Recall Card で作業するときの共通ルールです。ルールの追加・更新はこのファイルで行います。
 
-目的は、Codex が既存仕様・現在のコード・Issue の境界を守りながら、
+目的は、どちらのツールでも既存仕様・現在のコード・Issue の境界を守りながら、
 「調査 → 設計確認 → 実装 → テスト → 差分確認」まで一貫して進められるようにすることです。
 
 ---
@@ -119,7 +119,7 @@ Render
 ## 技術方針
 
 - Ruby / Rails / PostgreSQL / Gem のバージョンは **現在のリポジトリを正** とする
-- Codex の判断だけで最新版へ更新しない
+- 作業ツールの判断だけで最新版へ更新しない
 - 既存の importmap / Turbo / Stimulus 構成を維持する
 - Node.js / npm / Yarn / React / TypeScript を勝手に導入しない
 - 新しい JavaScript ライブラリを安易に追加しない
@@ -203,6 +203,19 @@ git switch -c feature/<issue-number>-<short-name>
 ```
 
 すでに正しい feature ブランチにいる場合は作り直さない。
+
+## GitHub 操作
+
+- Issue、PR、CI などの確認・操作は GitHub CLI（`gh`）を使う。実行前に Git リポジトリのルート、現在のブランチ、remote を確認する。
+- 認証状態の確認には `gh auth status --hostname github.com` を使う。接続エラーと認証エラーを切り分け、認証トークンやワンタイムコードは表示しない。
+- `gh` を利用できない場合は、原因と代替手段を示してユーザーに確認する。ブラウザでの認証は、CLI の Web 認証フローに必要な場合に行う。
+- PR を作成した場合は、`gh pr view` で URL・番号・Draft 状態・base/head ブランチを確認する。PR のマージはユーザーが行う。
+
+## Codex と Claude Code の間で作業を引き継ぐ
+
+- 再開時は、現在のブランチ、`git status --short`、`git diff` と `git diff --cached` で作業状態を確認し、対象の Issue または依頼内容と照合する。未追跡ファイルも確認し、既存の差分を引き継ぐ。
+- 引き継ぎ時は、対象 Issue または依頼内容、ブランチ、変更内容と重要な判断、実行した確認と結果、未確認事項と残作業を共有する。
+- 同時に作業する場合は、別ブランチと別の作業ディレクトリを使う。
 
 ---
 
@@ -559,7 +572,7 @@ Turbo / Stimulus の動作
 ブラウザ Console
 ```
 
-Codex 自身がブラウザ確認できない環境では、
+作業中の環境でブラウザ確認ができない場合は、
 
 - 確認したと断言しない
 - ユーザー向けの具体的な手動確認手順を出す
@@ -698,7 +711,7 @@ FAIL
 
 ## 5. 手動確認
 
-- Codex 側で確認できたもの
+- 作業中に確認できたもの
 - ユーザー側でブラウザ確認が必要なもの
 
 を分ける。
